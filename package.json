@@ -1,0 +1,103 @@
+{
+  "name": "deepseek-assistant",
+  "displayName": "DeepSeek Assistant",
+  "description": "A VS Code extension for DeepSeek with Ask, Plan, and Agent modes",
+  "version": "0.0.1",
+  "engines": {
+    "vscode": "^1.107.0"
+  },
+  "categories": [
+    "Other"
+  ],
+  "activationEvents": [],
+  "main": "./out/extension.js",
+  "contributes": {
+    "viewsContainers": {
+      "activitybar": [
+        {
+          "id": "deepseek-assistant-sidebar",
+          "title": "DeepSeek",
+          "icon": "$(comment-discussion)"
+        }
+      ]
+    },
+    "views": {
+      "deepseek-assistant-sidebar": [
+        {
+          "type": "webview",
+          "id": "deepseek-assistant.chatView",
+          "name": "DeepSeek Chat"
+        }
+      ]
+    },
+    "commands": [
+      {
+        "command": "deepseek-assistant.ask",
+        "title": "DeepSeek: Ask"
+      },
+      {
+        "command": "deepseek-assistant.plan",
+        "title": "DeepSeek: Plan"
+      },
+      {
+        "command": "deepseek-assistant.agent",
+        "title": "DeepSeek: Agent"
+      },
+      {
+        "command": "deepseek-assistant.setApiKey",
+        "title": "DeepSeek: Set API Key"
+      }
+    ],
+    "configuration": {
+      "title": "DeepSeek Assistant",
+      "properties": {
+        "deepseek.defaultModel": {
+          "type": "string",
+          "default": "deepseek-chat",
+          "enum": [
+            "deepseek-chat",
+            "deepseek-coder"
+          ],
+          "description": "Default model to use for DeepSeek requests."
+        },
+        "deepseek.allowedCommands": {
+          "type": "array",
+          "default": [
+            "ls",
+            "dir",
+            "cat",
+            "echo",
+            "git status"
+          ],
+          "description": "List of terminal commands that the agent can execute without asking for approval."
+        },
+        "deepseek.autoApproveFileOperations": {
+          "type": "boolean",
+          "default": false,
+          "description": "Automatically approve file write operations by the agent."
+        }
+      }
+    }
+  },
+  "scripts": {
+    "vscode:prepublish": "npm run compile",
+    "compile": "tsc -p ./",
+    "watch": "tsc -watch -p ./",
+    "pretest": "npm run compile && npm run lint",
+    "lint": "eslint src",
+    "test": "vscode-test"
+  },
+  "devDependencies": {
+    "@types/mocha": "^10.0.10",
+    "@types/node": "22.x",
+    "@types/vscode": "^1.107.0",
+    "@vscode/test-cli": "^0.0.12",
+    "@vscode/test-electron": "^2.5.2",
+    "eslint": "^9.39.1",
+    "typescript": "^5.9.3",
+    "typescript-eslint": "^8.48.1"
+  },
+  "dependencies": {
+    "openai": "^6.15.0"
+  }
+}
